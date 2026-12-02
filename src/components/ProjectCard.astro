@@ -13,12 +13,11 @@ const { project } = Astro.props;
     project.image && (
       <div class:list={['project-media', { contain: project.imageContain }]}>
         <img src={project.image} alt={project.title} loading="lazy" />
-        <span class="project-badge">{project.badge}</span>
       </div>
     )
   }
   <div class="project-body">
-    {!project.image && <span class="pub-venue" style="width: fit-content; margin-bottom: 2px;">{project.badge}</span>}
+    <span class="pub-venue" style="width: fit-content; margin-bottom: 2px;">{project.badge}</span>
     <div class="project-top">
       <h3 class="project-title">{project.title}</h3>
       <span class="project-year">{project.year}</span>
