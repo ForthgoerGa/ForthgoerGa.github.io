@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { PROJECTS, SITE } from '../data/profile';
+---
+
+<BaseLayout title={`Projects — ${SITE.name}`} active="projects">
+  <section class="hero" style="padding-bottom: 24px;">
+    <div class="container">
+      <span class="section-kicker">Portfolio Archive</span>
+      <h1>Research &amp; Open-Source Projects</h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Spanning cross-embodiment dexterous manipulation, VLA &amp; world-model integration,
+        visuo-tactile recovery, on-device robotic perception, and embedded hardware systems.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-top: none; padding-top: 16px;">
+    <div class="container">
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+        <button class="filter-btn active" data-filter="all" type="button">
+          All ({PROJECTS.length})
+        </button>
+        <button class="filter-btn" data-filter="manipulation" type="button">
+          Manipulation &amp; VLA
+        </button>
+        <button class="filter-btn" data-filter="perception" type="button">
+          Perception &amp; OOD
+        </button>
+        <button class="filter-btn" data-filter="systems" type="button">
+          Systems &amp; Hardware
+        </button>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        {PROJECTS.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#projects-grid .project-card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            b.classList.remove('active');
+          });
+          btn.classList.add('active');
+          cards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            const show = filter === 'all' || cat === filter;
+            card.style.display = show ? 'flex' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

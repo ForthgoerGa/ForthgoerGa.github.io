@@ -1,0 +1,53 @@
+---
+import type { ProjectItem } from '../data/profile';
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="project-card" data-category={project.category}>
+  {
+    project.image && (
+      <div class:list={['project-media', { contain: project.imageContain }]}>
+        <img src={project.image} alt={project.title} loading="lazy" />
+        <span class="project-badge">{project.badge}</span>
+      </div>
+    )
+  }
+  <div class="project-body">
+    {!project.image && <span class="pub-venue" style="width: fit-content; margin-bottom: 2px;">{project.badge}</span>}
+    <div class="project-top">
+      <h3 class="project-title">{project.title}</h3>
+      <span class="project-year">{project.year}</span>
+    </div>
+    <div class="project-org">{project.org}</div>
+    <p class="project-desc">{project.summary}</p>
+    <div class="metrics-row">
+      {project.metrics.map((m) => <span class="metric-chip">{m}</span>)}
+    </div>
+    <div class="tags-row">
+      {project.tags.map((t) => <span class="tag">{t}</span>)}
+    </div>
+    {
+      project.links.length > 0 && (
+        <div class="project-links">
+          {project.links.map((l) => {
+            const isExternal = l.url.startsWith('http');
+            return (
+              <a
+                href={l.url}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+              >
+                {l.label}
+              </a>
+            );
+          })}
+        </div>
+      )
+    }
+  </div>
+</article>
