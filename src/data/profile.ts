@@ -149,6 +149,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'systems',
     badge: 'Open Source · 5 Stars',
     featured: true,
+    image: '/images/film-digitizer-diagram.png',
+    imageContain: true,
     summary:
       'Battery-powered portable film digitizer supporting 35mm, 120 medium-format, and Instax prints. Captures raw frames via embedded firmware, streams over Wi-Fi, and runs an agentic cloud post-processing workflow for negative inversion and color restoration.',
     metrics: ['35mm / 120 / Instax', 'Embedded C + Wi-Fi', 'Agentic Post-Processing'],
@@ -183,6 +185,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'perception',
     badge: 'Open Source · From Scratch',
     featured: false,
+    image: '/images/coil20-protocol.png',
+    imageContain: true,
     summary:
       'Controlled from-scratch NumPy/SciPy empirical study comparing PCA, PCA+LDA (Fisherface), and Eigenfeature Regularisation (ERE) as training-view counts vary from 2 to 18 angles per object.',
     metrics: ['From-Scratch NumPy/SciPy', '20 Random Splits', 'CV Dim Selection'],
